@@ -1,0 +1,1054 @@
+/* 
+   Levity Queue: Antigravity-Inspired Clinic Waiting Room System
+   Custom Core Design Tokens & UI Styles
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Color Palettes */
+  --bg-cosmic: #0a061c;
+  --bg-glass: rgba(18, 12, 38, 0.65);
+  --border-glass: rgba(255, 255, 255, 0.07);
+  --border-active: rgba(139, 92, 246, 0.4);
+  
+  --primary-glow: hsla(265, 85%, 60%, 0.15);
+  --teal-glow: hsla(175, 85%, 50%, 0.15);
+  
+  /* HSL Colors */
+  --c-violet: hsl(265, 85%, 65%);
+  --c-violet-dark: hsl(265, 85%, 45%);
+  --c-teal: hsl(172, 80%, 48%);
+  --c-teal-dark: hsl(172, 80%, 35%);
+  --c-magenta: hsl(330, 85%, 60%);
+  --c-blue: hsl(210, 85%, 55%);
+  --c-gold: hsl(45, 95%, 55%);
+  --c-muted: hsl(250, 20%, 65%);
+  
+  /* Layout and Transitions */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* Reset and Layout Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-cosmic);
+  color: #f1f0f7;
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  line-height: 1.5;
+}
+
+/* Cosmic Ambient Particles Backdrop */
+.cosmic-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(31, 23, 76, 0.6) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(13, 48, 70, 0.5) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(8, 5, 20, 1) 0%, rgba(4, 2, 10, 1) 100%);
+}
+
+.ambient-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  opacity: 0.15;
+  filter: blur(1px);
+  animation: float-slow infinite linear;
+}
+
+/* Grid Layout */
+.app-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.1fr;
+  gap: 2rem;
+  min-height: calc(100vh - 4rem);
+  align-items: stretch;
+}
+
+@media (max-width: 1200px) {
+  .app-container {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+}
+
+/* Glass Card Definition */
+.glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition-smooth);
+}
+
+.glass-panel:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* Floating Animations */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes float-slow {
+  0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+  10% { opacity: 0.3; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 15px rgba(139, 92, 246, 0.2); border-color: rgba(139, 92, 246, 0.3); }
+  50% { box-shadow: 0 0 30px rgba(139, 92, 246, 0.5); border-color: rgba(139, 92, 246, 0.7); }
+}
+
+@keyframes pulse-teal {
+  0%, 100% { box-shadow: 0 0 15px rgba(20, 204, 184, 0.2); border-color: rgba(20, 204, 184, 0.3); }
+  50% { box-shadow: 0 0 35px rgba(20, 204, 184, 0.6); border-color: rgba(20, 204, 184, 0.8); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  20%, 60% { transform: rotate(-2deg); }
+  40%, 80% { transform: rotate(2deg); }
+}
+
+/* Utility Animations */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s infinite;
+}
+
+.animate-pulse-teal {
+  animation: pulse-teal 3s infinite;
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+/* Typography & Headings */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  grid-column: 1 / -1;
+}
+
+.brand-logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--c-violet), var(--c-teal));
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+}
+
+.brand-logo-container svg {
+  width: 26px;
+  height: 26px;
+  stroke: white;
+  stroke-width: 2;
+  animation: float 4s ease-in-out infinite;
+}
+
+.brand-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  background: linear-gradient(to right, #ffffff, #c2b7fc, #a7f3d0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-subtitle {
+  font-size: 0.9rem;
+  color: var(--c-muted);
+  font-family: var(--font-body);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Form Styles */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #c2b7fc;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-select, .form-input {
+  width: 100%;
+  background: rgba(10, 8, 22, 0.6);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  color: white;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: var(--transition-smooth);
+}
+
+.form-select:focus, .form-input:focus {
+  outline: none;
+  border-color: var(--c-violet);
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.25);
+  background: rgba(10, 8, 22, 0.85);
+}
+
+.form-select option {
+  background-color: var(--bg-cosmic);
+  color: white;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  border: none;
+  width: 100%;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--c-violet) 0%, var(--c-violet-dark) 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+  filter: brightness(1.1);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+  border: 1px solid var(--border-glass);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Panel Headers */
+.panel-title {
+  font-size: 1.35rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: white;
+}
+
+.panel-title svg {
+  color: var(--c-teal);
+  width: 20px;
+  height: 20px;
+}
+
+.panel-desc {
+  font-size: 0.875rem;
+  color: var(--c-muted);
+  margin-bottom: 1.5rem;
+}
+
+/* Search Results / Clinics list */
+.clinic-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.clinic-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--border-active);
+  transform: scale(1.02);
+}
+
+.clinic-card.selected {
+  background: rgba(139, 92, 246, 0.08);
+  border-color: var(--c-violet);
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.15);
+}
+
+.clinic-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 0.25rem;
+}
+
+.clinic-meta {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: var(--c-muted);
+}
+
+.clinic-meta span {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.clinic-meta svg {
+  width: 14px;
+  height: 14px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status-badge.low {
+  background: rgba(20, 204, 184, 0.1);
+  color: var(--c-teal);
+  border: 1px solid rgba(20, 204, 184, 0.2);
+}
+
+.status-badge.medium {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--c-gold);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.status-badge.heavy {
+  background: rgba(244, 63, 94, 0.1);
+  color: var(--c-magenta);
+  border: 1px solid rgba(244, 63, 94, 0.2);
+}
+
+/* ZERO-GRAVITY LIVE DASHBOARD CARD */
+.zerog-card {
+  position: relative;
+  background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.15), transparent), var(--bg-glass);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  border: 1px solid var(--border-glass);
+  overflow: hidden;
+  margin-top: 1.5rem;
+}
+
+.zerog-glow {
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 150px;
+  height: 150px;
+  background: var(--c-teal);
+  filter: blur(60px);
+  opacity: 0.15;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+  padding-bottom: 1rem;
+}
+
+.ticket-id {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--c-teal);
+  text-shadow: 0 0 10px rgba(20, 204, 184, 0.3);
+}
+
+.gravity-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.gravity-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.gravity-label {
+  font-size: 0.75rem;
+  color: var(--c-muted);
+  text-transform: uppercase;
+}
+
+/* Floating Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 0.25rem;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--c-muted);
+  text-transform: uppercase;
+}
+
+/* Progress Orb */
+.orb-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 1.5rem 0;
+  position: relative;
+}
+
+.progress-ring-svg {
+  transform: rotate(-90deg);
+}
+
+.progress-ring-circle-bg {
+  stroke: rgba(255, 255, 255, 0.04);
+}
+
+.progress-ring-circle {
+  stroke: url(#gradient-teal-violet);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.6s ease;
+}
+
+.orb-content {
+  position: absolute;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.orb-status {
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: white;
+  line-height: 1.2;
+}
+
+.orb-time {
+  font-size: 0.8rem;
+  color: var(--c-teal);
+  margin-top: 0.25rem;
+  font-weight: 500;
+}
+
+/* REAL-TIME SMS VIRTUAL PHONE PANEL */
+.phone-container {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  height: 680px;
+  background: #000000;
+  border: 11px solid #1f1f2e;
+  border-radius: 40px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+  margin: 0 auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Phone Bezel Notch */
+.phone-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130px;
+  height: 24px;
+  background: #1f1f2e;
+  border-bottom-left-radius: 18px;
+  border-bottom-right-radius: 18px;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.phone-camera {
+  width: 8px;
+  height: 8px;
+  background: #111;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.phone-speaker {
+  width: 40px;
+  height: 4px;
+  background: #333;
+  border-radius: 2px;
+}
+
+/* Phone Status Bar */
+.phone-status-bar {
+  height: 44px;
+  padding: 0 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+  z-index: 90;
+  padding-bottom: 4px;
+  background: #0d0c15;
+}
+
+/* SMS App Shell */
+.sms-app {
+  flex: 1;
+  background: #0f0e17;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.sms-header {
+  background: #181625;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--c-violet), var(--c-blue));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.sms-contact-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: white;
+}
+
+.sms-contact-status {
+  font-size: 0.7rem;
+  color: var(--c-teal);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.sms-contact-status::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: var(--c-teal);
+  border-radius: 50%;
+}
+
+/* Chat Thread Scroll */
+.sms-thread {
+  flex: 1;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow-y: auto;
+}
+
+.sms-bubble {
+  max-width: 82%;
+  padding: 0.75rem 0.95rem;
+  border-radius: 18px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  position: relative;
+  word-wrap: break-word;
+}
+
+.sms-bubble.incoming {
+  align-self: flex-start;
+  background: #232135;
+  color: #eae8f0;
+  border-bottom-left-radius: 4px;
+}
+
+.sms-bubble.outgoing {
+  align-self: flex-end;
+  background: var(--c-violet-dark);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.sms-time {
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 0.35rem;
+  text-align: right;
+}
+
+.sms-interactive-btn {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.sms-interactive-btn:hover {
+  background: var(--c-teal);
+  color: #0b081e;
+  border-color: var(--c-teal);
+}
+
+/* SMS Input Area */
+.sms-input-area {
+  background: #181625;
+  padding: 0.6rem 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sms-input-box {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 0.45rem 0.95rem;
+  color: white;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.sms-send-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--c-violet);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.sms-send-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: white;
+  stroke-width: 2.5;
+  transform: rotate(45deg);
+}
+
+/* CLINIC CONTROL DESK PANEL */
+.control-desk {
+  background: radial-gradient(circle at bottom left, rgba(20, 204, 184, 0.1), transparent), var(--bg-glass);
+}
+
+.control-metric {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.control-metric-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.control-metric-value {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--c-teal);
+}
+
+.admin-queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 250px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-queue-item {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+  transition: var(--transition-smooth);
+}
+
+.admin-queue-item.current {
+  background: rgba(20, 204, 184, 0.08);
+  border-color: var(--c-teal);
+}
+
+.admin-queue-item.user {
+  background: rgba(139, 92, 246, 0.08);
+  border-color: var(--c-violet);
+}
+
+.control-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+/* Gravity Lift-off Animation */
+.floating-element {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* Floating bubble decorators */
+.float-bubble {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.float-bubble-1 {
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+  top: 15%;
+  left: 5%;
+  animation: float 8s ease-in-out infinite;
+}
+
+.float-bubble-2 {
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(20, 204, 184, 0.1) 0%, transparent 70%);
+  bottom: 10%;
+  right: 5%;
+  animation: float 10s ease-in-out infinite;
+}
+
+/* Empty Queue States */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-muted);
+}
+
+.empty-state svg {
+  width: 48px;
+  height: 48px;
+  color: var(--c-violet);
+  opacity: 0.6;
+  margin-bottom: 1rem;
+}
+
+.pulse-badge {
+  width: 8px;
+  height: 8px;
+  background-color: var(--c-teal);
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 10px var(--c-teal);
+}
+
+/* Alert Notification Banner inside Patient panel */
+.alert-banner {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(20, 204, 184, 0.15));
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.25rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.alert-banner svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--c-teal);
+  margin-top: 0.1rem;
+}
+
+.alert-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: white;
+  margin-bottom: 0.15rem;
+}
+
+.alert-desc {
+  font-size: 0.8rem;
+  color: #c2b7fc;
+}
+
+/* Haptic visual pulse class */
+.virtual-buzz {
+  animation: shake 0.4s ease-in-out;
+}
+
+/* Tab-like Switcher (for smaller displays) */
+.mobile-nav {
+  display: none;
+  background: var(--bg-glass);
+  border-top: 1px solid var(--border-glass);
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0.5rem 0;
+}
+
+@media (max-width: 768px) {
+  .mobile-nav {
+    display: grid;
+  }
+}
+
+/* Sound Toggle Button */
+.sound-toggle {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 0.5rem 0.85rem;
+  color: white;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.sound-toggle:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.sound-toggle.muted {
+  color: var(--c-muted);
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.04);
+}
+
+/* Orbit Visualizer Telemetry Radar */
+.radar-container {
+  background: rgba(10, 8, 22, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin-top: 1.25rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.6);
+}
+
+.radar-viewport {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.radar-ring {
+  transform-origin: 100px 100px;
+}
+
+.radar-ring.orbit-1 { animation: spin-slow 20s linear infinite; }
+.radar-ring.orbit-2 { animation: spin-reverse 35s linear infinite; }
+.radar-ring.orbit-3 { animation: spin-slow 50s linear infinite; }
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.radar-core-pulse {
+  animation: core-pulse 3s ease-in-out infinite;
+  transform-origin: 100px 100px;
+}
+
+@keyframes core-pulse {
+  0%, 100% { r: 5px; fill: var(--c-teal); opacity: 0.7; }
+  50% { r: 8px; fill: #ffffff; opacity: 1; filter: drop-shadow(0 0 5px var(--c-teal)); }
+}
+
+.radar-patient-orb {
+  transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: 100px 100px;
+}
+
+.radar-patient-orb.user-patient {
+  filter: drop-shadow(0 0 8px var(--c-violet));
+  animation: float 4s ease-in-out infinite;
+}
+
+/* SMS Input Enabled Styles */
+.sms-input-box:focus:not(:disabled) {
+  border-color: var(--c-violet);
+  background: rgba(0, 0, 0, 0.65);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.2);
+}
+
+.sms-send-btn:hover:not(:disabled) {
+  background: var(--c-teal);
+  box-shadow: 0 0 12px var(--c-teal);
+  transform: scale(1.08);
+}
+
+.sms-send-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+

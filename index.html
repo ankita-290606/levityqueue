@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Levity Queue — Antigravity Clinic Waiting Prototype</title>
+  <meta name="description" content="A gorgeous zero-gravity wait management dashboard that frees patients from waiting room cages.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Cosmic Particle Backdrop -->
+  <div class="cosmic-backdrop" id="cosmic-particles">
+    <div class="float-bubble float-bubble-1"></div>
+    <div class="float-bubble float-bubble-2"></div>
+  </div>
+
+  <!-- Layout Container -->
+  <div class="app-container">
+    
+    <!-- Branding Header -->
+    <header class="brand-header" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div class="brand-logo-container">
+          <!-- Antigravity Wings / Float Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 17h20M6 10l6-6 6 6M12 4v10" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">LEVITY QUEUE</h1>
+          <div class="brand-subtitle">Clinic Waiting System</div>
+        </div>
+      </div>
+      
+      <!-- Cosmic Sound Toggle -->
+      <button class="sound-toggle" id="btn-sound-toggle" aria-label="Toggle Sound">
+        <svg id="sound-on-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        <svg id="sound-off-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        <span>Chimes On</span>
+      </button>
+    </header>
+
+    <!-- PANE 1: PATIENT PORTAL -->
+    <main class="glass-panel" id="patient-panel">
+      <!-- Search & Booking Form (Visible by default, hidden when booked) -->
+      <div id="booking-section">
+        <h2 class="panel-title">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+          Reserve Your Float Pass
+        </h2>
+        <p class="panel-desc">Select a local clinic, lock in your spot, and float above the waiting room chaos.</p>
+
+        <!-- Clinic Search/Selection Cards -->
+        <div class="form-group">
+          <label class="form-label">Choose Clinic</label>
+          <div id="clinic-cards-container">
+            <!-- Programmatically injected clinic options -->
+          </div>
+        </div>
+
+        <form id="booking-form" onsubmit="event.preventDefault();">
+          <div class="form-group">
+            <label for="patient-name" class="form-label">Patient Full Name</label>
+            <input type="text" id="patient-name" class="form-input" placeholder="e.g. Jean-Pierre" required>
+          </div>
+
+          <div class="form-group">
+            <label for="patient-phone" class="form-label">Mobile Number (For Alerts)</label>
+            <input type="tel" id="patient-phone" class="form-input" placeholder="e.g. (555) 019-2834" required value="(555) 438-9201">
+          </div>
+
+          <div class="form-group">
+            <label for="float-urgency" class="form-label">Consultation Reason</label>
+            <select id="float-urgency" class="form-select">
+              <option value="routine">Routine Wellness Visit</option>
+              <option value="followup">Follow-up Checkup</option>
+              <option value="specialist" selected>Specialist Diagnostics</option>
+              <option value="urgent">Urgent Consultation (Priority +)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="btn-book-pass">
+            <span>Launch Float Pass</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </form>
+      </div>
+
+      <!-- Live Zero-G Waiting Ticket (Visible only when booked) -->
+      <div id="active-ticket-section" style="display: none;">
+        <!-- Alert Notification (If turn is near) -->
+        <div class="alert-banner" id="ticket-alert" style="display: none;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div>
+            <div class="alert-title">Prepare to Land!</div>
+            <div class="alert-desc" id="alert-text">You are up next. Head over to Room 4.</div>
+          </div>
+        </div>
+
+        <div class="zerog-card animate-float" id="zerog-ticket-container">
+          <div class="zerog-glow"></div>
+          
+          <div class="ticket-header">
+            <div>
+              <div class="brand-subtitle" id="ticket-clinic-name">Zenith Orthopedics</div>
+              <div class="ticket-id" id="ticket-pass-id">PASS #FL-492</div>
+            </div>
+            <div class="gravity-indicator">
+              <span class="gravity-label">Room Gravity</span>
+              <div class="gravity-value" id="gravity-percentage">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <span>75%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Progress Orb -->
+          <div class="orb-container">
+            <svg class="progress-ring-svg" width="180" height="180">
+              <defs>
+                <linearGradient id="gradient-teal-violet" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="hsl(172, 80%, 48%)" />
+                  <stop offset="100%" stop-color="hsl(265, 85%, 65%)" />
+                </linearGradient>
+              </defs>
+              <circle class="progress-ring-circle-bg" stroke-width="10" fill="transparent" r="75" cx="90" cy="90"/>
+              <circle class="progress-ring-circle" id="progress-circle" stroke-width="10" fill="transparent" r="75" cx="90" cy="90" stroke-dasharray="471.24" stroke-dashoffset="471.24"/>
+            </svg>
+            <div class="orb-content">
+              <div class="orb-status" id="ticket-position-display">3 Ahead</div>
+              <div class="orb-time" id="ticket-wait-display">Est. 18 Mins</div>
+            </div>
+          </div>
+
+          <!-- Orbit Visualizer Radar -->
+          <div class="radar-container">
+            <div class="form-label" style="font-size: 0.72rem; color: var(--c-muted); text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.05em; text-align: center;">Live Orbit Telemetry</div>
+            <div class="radar-viewport">
+              <svg id="radar-svg" viewBox="0 0 200 200" width="100%" height="160">
+                <defs>
+                  <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="var(--c-teal)" stop-opacity="0.4"/>
+                    <stop offset="100%" stop-color="var(--c-teal)" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <!-- Background orbit rings -->
+                <circle cx="100" cy="100" r="35" class="radar-ring orbit-1" stroke="rgba(255,255,255,0.06)" stroke-dasharray="2 4" fill="none"/>
+                <circle cx="100" cy="100" r="65" class="radar-ring orbit-2" stroke="rgba(255,255,255,0.04)" stroke-dasharray="3 5" fill="none"/>
+                <circle cx="100" cy="100" r="88" class="radar-ring orbit-3" stroke="rgba(255,255,255,0.02)" stroke-dasharray="4 6" fill="none"/>
+                
+                <!-- Central Clinic Core -->
+                <circle cx="100" cy="100" r="16" fill="url(#core-glow)" />
+                <circle cx="100" cy="100" r="6" fill="var(--c-teal)" class="radar-core-pulse" />
+                
+                <!-- Patient dots dynamically injected here -->
+                <g id="radar-patients"></g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Floating Stats Grid -->
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-value" id="ticket-saved-hours">0.8h</div>
+              <div class="stat-label">Gravity Saved</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="ticket-current-status">Orbiting</div>
+              <div class="stat-label">Queue State</div>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 0.75rem;">
+            <button class="btn btn-secondary" id="btn-postpone">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+              <span>Delay 15m</span>
+            </button>
+            <button class="btn btn-secondary" style="border-color: rgba(244, 63, 94, 0.2); color: var(--c-magenta);" id="btn-cancel-pass">
+              <span>Abandon</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- PANE 2: VIRTUAL SMS ALERT COMPANION -->
+    <aside class="glass-panel" style="padding: 1rem; align-items: center; justify-content: center;">
+      <!-- Device Wrapper -->
+      <div class="phone-container" id="sms-phone">
+        <div class="phone-notch">
+          <div class="phone-camera"></div>
+          <div class="phone-speaker"></div>
+        </div>
+        
+        <div class="phone-status-bar">
+          <div id="phone-time">11:46</div>
+          <div style="display: flex; gap: 0.35rem; align-items: center;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="16" height="10" rx="2" ry="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg>
+            <span>98%</span>
+          </div>
+        </div>
+
+        <div class="sms-app">
+          <div class="sms-header">
+            <div class="avatar">LQ</div>
+            <div style="flex: 1;">
+              <div class="sms-contact-name">LevityAlert</div>
+              <div class="sms-contact-status">Online Telemetry</div>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+
+          <!-- Chat messages view -->
+          <div class="sms-thread" id="sms-message-thread">
+            <div class="sms-bubble incoming">
+              Welcome to the Zero-Gravity Waiting Prototype. Book a clinic slot in the patient portal to see live telemetry and interactive SMS alerts here.
+              <div class="sms-time">System</div>
+            </div>
+          </div>
+
+          <div class="sms-input-area">
+            <input type="text" id="sms-user-input" class="sms-input-box" placeholder="Type SMS (e.g. 'status', 'help')...">
+            <button id="btn-sms-send" class="sms-send-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- PANE 3: CLINIC CONTROL DESK -->
+    <section class="glass-panel control-desk" id="admin-panel">
+      <h2 class="panel-title">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        Doctor's Control Desk
+      </h2>
+      <p class="panel-desc">Interact with the queue directly. Call patients, inject emergency interruptions, or adjust wait factors to test the anti-gravity engine.</p>
+
+      <div class="form-group">
+        <label for="admin-clinic-select" class="form-label">Active Clinic Session</label>
+        <select id="admin-clinic-select" class="form-select">
+          <!-- Programmatically updated options -->
+        </select>
+      </div>
+
+      <div class="control-metric">
+        <span class="control-metric-label">Active Patient:</span>
+        <span class="control-metric-value" id="admin-active-patient">None</span>
+      </div>
+
+      <div class="form-label" style="margin-bottom: 0.5rem;">Live Queue Timeline</div>
+      <div class="admin-queue-list" id="admin-queue-container">
+        <!-- Injected list of active tickets in queue -->
+      </div>
+
+      <div class="control-actions-grid">
+        <button class="btn btn-primary animate-pulse-teal" id="btn-admin-next" style="background: linear-gradient(135deg, var(--c-teal) 0%, var(--c-teal-dark) 100%); box-shadow: 0 4px 15px rgba(20, 204, 184, 0.25);">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          <span>Call Next Patient</span>
+        </button>
+        
+        <div style="display: flex; gap: 0.75rem; margin-top: 0.25rem;">
+          <button class="btn btn-secondary" id="btn-admin-delay" style="flex: 1; padding: 0.75rem;">
+            <span>Inject Delay (+5m)</span>
+          </button>
+          <button class="btn btn-secondary" id="btn-admin-emergency" style="flex: 1; border-color: rgba(244, 63, 94, 0.2); color: var(--c-magenta); padding: 0.75rem;">
+            <span>Inject Emerg. VIP</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
